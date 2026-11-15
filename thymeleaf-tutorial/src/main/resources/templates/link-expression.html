@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Link Expressions</title>
+        <link th:href="@{/css/demo.css}" rel="stylesheet"/>
+    </head>
+    <body>
+        <h1>Link Expressions Demo</h1>
+        <a th:href="@{/variable}">variable-expression</a>
+        <a th:href="@{/selection}">selection-expression</a>
+        <p><a th:href="@{link/{id}(id=${id})}">Link with parameter</a></p>
+    </body>
+</html>

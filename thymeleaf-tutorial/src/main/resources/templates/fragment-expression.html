@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fragment Expression</title>
+    <link rel="stylesheet" href="/css/demo.css" />
+</head>
+<body>
+    <h1>Fragment Expressions Demo: </h1>
+    <div class="header-fragment" th:replace="~{common/header :: header}">
+    </div>
+    <div>
+        <h1>Page Body</h1>
+    </div>
+    <div th:replace="~{common/footer :: footer}">
+
+    </div>
+</body>
+</html>

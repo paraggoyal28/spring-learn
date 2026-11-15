@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http:/www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>switch-case condition </title>
+</head>
+<body>
+    <h1>Switch case thymeleaf attribute demo</h1>
+    <h3 th:text="${user.name}"></h3>
+    <div th:switch="${user.role}">
+        <p th:case="'ADMIN'">User is a Admin User</p>
+        <p th:case="'USER'">User is a normal User</p>
+        <p th:case="*">User is something else</p>
+    </div>
+</body>
+</html>

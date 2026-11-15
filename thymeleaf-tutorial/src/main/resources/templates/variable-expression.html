@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+>
+    <head>
+        <meta charset="UTF-8">
+        <title>Variable Expressions</title>
+    </head>
+    <body>
+        <h1>Variable Expression Demo</h1>
+        <h2>User Details:</h2>
+        <div>
+            <p>Name: <strong th:text="${user.name}">John Doe</strong></p>
+            <p>Email: <strong th:text="${user.email}">john@gmail.com</strong></p>
+            <p>Role: <strong th:text="${user.role}">PRogrammer</strong></p>
+            <p>Gender: <strong th:text="${user.gender}">Male</strong></p>
+        </div>
+
+        <h3>User Details Again:</h3>
+        <div th:object="${user}">
+            <p>Name: <strong th:text="*{name}"></strong></p>
+            <p>Email: <strong th:text="*{email}"></strong></p>
+            <p>Role: <strong th:text="*{role}"></strong></p>
+            <p>Gender: <strong th:text="*{gender}"></strong></p>
+        </div>
+    </body>
+</html>

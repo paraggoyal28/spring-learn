@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Iteration in Thymeleaf</title>
+</head>
+<body>
+<table border="1">
+    <thead>
+        <tr>
+            <th>SR NO.</th>
+            <th>Index</th>
+            <th>Even</th>
+            <th>Odd</th>
+            <th>First</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Gender</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="user, userStat : ${users}">
+            <td th:text="${userStat.count}"></td>
+            <td th:text="${userStat.index}"></td>
+            <td th:text="${userStat.even}"></td>
+            <td th:text="${userStat.odd}"></td>
+            <td th:text="${userStat.first}"></td>
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.role}"></td>
+            <td th:text="${user.gender}"></td>
+            <td>
+                <a class="btn btn-primary" th:if="${user.role}=='ADMIN'">Update</a>
+                <a class="btn btn-danger" th:if="${user.role}=='ADMIN'">Delete</a>
+                <a class="btn btn-primary" th:unless="${user.role}=='ADMIN'">View</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>
