@@ -17,6 +17,8 @@ public class Book {
 	private String title;
 	private String description;
 
+	protected Book() {}
+
 	// one author can write many books
 	@ManyToOne
 	private Author author;
@@ -36,5 +38,33 @@ public class Book {
 		this.title = title;
 		this.author = author;
 		this.publisher = publisher;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public String getIsbn() {
+		return isbn;
+	}
+
+	public String getTitle() {
+		return title;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public Author getAuthor() {
+		return author;
+	}
+
+	public Publisher getPublisher() {
+		return publisher;
+	}
+
+	public List<Reviewer> getReviewers() {
+		return reviewers;
 	}
 }
