@@ -1,6 +1,7 @@
 package org.test.bookpub.controllers;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -48,5 +49,13 @@ public class BookController {
 	@GetMapping("/{isbn}/reviewers")
 	public List<Reviewer> getReviewers(@PathVariable("isbn") Book book) {
 		return book.getReviewers();
+	}
+
+	@GetMapping("/session")
+	public String getSessionId(HttpServletRequest request) {
+		HttpSession session = request.getSession();
+		return "Active Session ID: " + session.getId()
+				+ " | Max Inactive (s): " + session.getMaxInactiveInterval()
+				+ " | Is New: " + session.isNew();
 	}
 }

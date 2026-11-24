@@ -28,7 +28,11 @@ public class StartupRunner implements CommandLineRunner {
 		Publisher publisher = new Publisher("Packt");
 		publisher = publisherRepository.save(publisher);
 		Book book = new Book("978-1-78528-415-1", "Spring Boot Recipes", author, publisher);
-		bookRepository.save(book);
+		try {
+			bookRepository.save(book);
+		} catch (Exception e) {
+			logger.error(e.getMessage());
+		}
 		logger.info("Number of books: " + bookRepository.count());
 	}
 

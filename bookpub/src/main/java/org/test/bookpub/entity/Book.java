@@ -1,5 +1,6 @@
 package org.test.bookpub.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -13,6 +14,7 @@ public class Book {
 	@Id
 	@GeneratedValue
 	private Long id;
+	@Column(nullable = false, unique = true)
 	private String isbn;
 	private String title;
 	private String description;
