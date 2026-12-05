@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+               http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id="sgtPeppers" class="in.coderarmy.soundsystem.SgtPeppers" />
+    <bean id="whiteAlbum" class="in.coderarmy.soundsystem.WhiteAlbum" />
+
+    <bean id="blankDisc"
+          class="in.coderarmy.soundsystem.BlankDisc">
+        <constructor-arg value="Sgt Pepper's Lonely Hearts Club Band" />
+        <constructor-arg value="The Beattles" />
+        <constructor-arg>
+            <set>
+                <value>Sgt. Pepper's Lonely Hearts club Band</value>
+                <value>With a Little Help from By Friends</value>
+                <value>Getting started</value>
+                <value>Getting started</value>
+            </set>
+        </constructor-arg>
+    </bean>
+    <bean id="discography"
+          class="in.coderarmy.soundsystem.Discography">
+        <constructor-arg value="Sgt Pepper's Lonely Hearts Club Band" />
+        <constructor-arg>
+            <list>
+                <ref bean="sgtPeppers" />
+                <ref bean="whiteAlbum" />
+            </list>
+        </constructor-arg>
+    </bean>
+    <bean id="cdPlayer"
+          class="in.coderarmy.soundsystem.CDPlayer"
+          c:cd-ref="blankDisc" />
+
+</beans>
