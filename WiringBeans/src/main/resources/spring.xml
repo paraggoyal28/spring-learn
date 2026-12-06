@@ -2,36 +2,68 @@
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:c="http://www.springframework.org/schema/c"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:util="http://www.springframework.org/schema/util"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
-               http://www.springframework.org/schema/beans/spring-beans.xsd">
-    <bean id="sgtPeppers" class="in.coderarmy.soundsystem.SgtPeppers" />
-    <bean id="whiteAlbum" class="in.coderarmy.soundsystem.WhiteAlbum" />
+                http://www.springframework.org/schema/beans/spring-beans.xsd
+                http://www.springframework.org/schema/util
+                http://www.springframework.org/schema/util/spring-util.xsd">
+<!--     <import resource="cd-config.xml" />-->
+<!--    <bean id="sgtPeppers" class="in.coderarmy.soundsystem.SgtPeppers" />-->
+<!--    <bean id="whiteAlbum" class="in.coderarmy.soundsystem.WhiteAlbum" />-->
+        <bean class="in.coderarmy.config.CDConfig" />
+       <import resource="cdplayer-config.xml" />
+<!--    <bean id="blankDisc"-->
+<!--          class="in.coderarmy.soundsystem.BlankDisc">-->
+<!--        <constructor-arg value="Sgt Pepper's Lonely Hearts Club Band" />-->
+<!--        <constructor-arg value="The Beattles" />-->
+<!--        <constructor-arg>-->
+<!--            <set>-->
+<!--                <value>Sgt. Pepper's Lonely Hearts club Band</value>-->
+<!--                <value>With a Little Help from By Friends</value>-->
+<!--                <value>Getting started</value>-->
+<!--                <value>Getting started</value>-->
+<!--            </set>-->
+<!--        </constructor-arg>-->
+<!--    </bean>-->
+<!--    <bean id="blankDisc"-->
+<!--          class="in.coderarmy.soundsystem.BlankDisc">-->
+<!--        <property name="artist" value="THe Beatles" />-->
+<!--        <property name="title" value="Sgt. Pepper's Lonely Hearts Club Band" />-->
+<!--        <property name="tracks">-->
+<!--            <list>-->
+<!--                <value>Sgt. Pepper's Lonely Hearts Club Band</value>-->
+<!--                <value>With a Little Help from My Friends</value>-->
+<!--                <value>Lucy in the sky with Diamonds</value>-->
+<!--                <value>Fixing a Hole</value>-->
+<!--            </list>-->
+<!--        </property>-->
 
-    <bean id="blankDisc"
-          class="in.coderarmy.soundsystem.BlankDisc">
-        <constructor-arg value="Sgt Pepper's Lonely Hearts Club Band" />
-        <constructor-arg value="The Beattles" />
-        <constructor-arg>
-            <set>
-                <value>Sgt. Pepper's Lonely Hearts club Band</value>
-                <value>With a Little Help from By Friends</value>
-                <value>Getting started</value>
-                <value>Getting started</value>
-            </set>
-        </constructor-arg>
-    </bean>
-    <bean id="discography"
-          class="in.coderarmy.soundsystem.Discography">
-        <constructor-arg value="Sgt Pepper's Lonely Hearts Club Band" />
-        <constructor-arg>
-            <list>
-                <ref bean="sgtPeppers" />
-                <ref bean="whiteAlbum" />
-            </list>
-        </constructor-arg>
-    </bean>
-    <bean id="cdPlayer"
-          class="in.coderarmy.soundsystem.CDPlayer"
-          c:cd-ref="blankDisc" />
+<!--    </bean>-->
+<!--        <bean id="compactDisc"-->
+<!--              class="in.coderarmy.soundsystem.BlankDisc"-->
+<!--              p:artist="The Beattles"-->
+<!--              p:title="Sgt. Pepper's Lonely Hearts Club Band"-->
+<!--              p:tracks-ref="trackList" />-->
+
+<!--        <util:list id="trackList">-->
+<!--            <value>Sgt. Pepper's Lonely Hearts Club Band</value>-->
+<!--            <value>With a Little Help from My Friends</value>-->
+<!--            <value>Lucy in the sky with Diamonds</value>-->
+<!--            <value>Fixing Printer</value>-->
+<!--        </util:list>-->
+
+
+<!--    <bean id="discography"-->
+<!--          class="in.coderarmy.soundsystem.Discography">-->
+<!--        <constructor-arg value="Sgt Pepper's Lonely Hearts Club Band" />-->
+<!--        <constructor-arg>-->
+<!--            <list>-->
+<!--                <ref bean="sgtPeppers" />-->
+<!--                <ref bean="whiteAlbum" />-->
+<!--            </list>-->
+<!--        </constructor-arg>-->
+<!--    </bean>-->
+
 
 </beans>
