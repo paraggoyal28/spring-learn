@@ -11,8 +11,8 @@
 <!--     <import resource="cd-config.xml" />-->
 <!--    <bean id="sgtPeppers" class="in.coderarmy.soundsystem.SgtPeppers" />-->
 <!--    <bean id="whiteAlbum" class="in.coderarmy.soundsystem.WhiteAlbum" />-->
-        <bean class="in.coderarmy.config.CDConfig" />
-       <import resource="cdplayer-config.xml" />
+<!--        <bean class="in.coderarmy.soundsystem.CDConfig" />-->
+<!--       <import resource="cdplayer-config.xml" />-->
 <!--    <bean id="blankDisc"-->
 <!--          class="in.coderarmy.soundsystem.BlankDisc">-->
 <!--        <constructor-arg value="Sgt Pepper's Lonely Hearts Club Band" />-->

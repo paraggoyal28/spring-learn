@@ -1,13 +1,16 @@
 package in.coderarmy.soundsystem;
 
-import in.coderarmy.config.CDPlayerConfig;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
-import org.springframework.context.annotation.ImportResource;
 
 @Configuration
-@Import(CDPlayerConfig.class)
-@ImportResource("classpath:cd-config.xml")
+@Import({CDPlayerConfig.class, CDConfig.class})
 public class SoundSystemConfig {
-
+	@Bean
+	@Conditional(MagicExistsCondition.class)
+	public MagicBean magicBean() {
+		return new MagicBean();
+	}
 }

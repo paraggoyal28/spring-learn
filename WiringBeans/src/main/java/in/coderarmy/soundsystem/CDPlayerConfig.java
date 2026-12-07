@@ -1,7 +1,5 @@
-package in.coderarmy.config;
+package in.coderarmy.soundsystem;
 
-import in.coderarmy.soundsystem.CDPlayer;
-import in.coderarmy.soundsystem.CompactDisc;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

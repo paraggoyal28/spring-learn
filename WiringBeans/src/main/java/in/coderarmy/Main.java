@@ -4,12 +4,17 @@ package in.coderarmy;
 import in.coderarmy.soundsystem.BlankDisc;
 import in.coderarmy.soundsystem.CompactDisc;
 import in.coderarmy.soundsystem.Discography;
+import in.coderarmy.soundsystem.MagicBean;
 import in.coderarmy.soundsystem.MediaPlayer;
+import in.coderarmy.soundsystem.SoundSystemConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.core.env.MapPropertySource;
+
+import java.util.Map;
 
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -19,8 +24,8 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 public class Main {
 
 	public static void main(String[] args) {
-		ClassPathXmlApplicationContext configApplicationContext =
-				new ClassPathXmlApplicationContext("spring.xml");
+		AnnotationConfigApplicationContext context =
+				new AnnotationConfigApplicationContext();
 //
 //		MediaPlayer player1 = (MediaPlayer) configApplicationContext.getBean("mediaPlayer");
 //		MediaPlayer player2 = (MediaPlayer) configApplicationContext.getBean("mediaPlayer2");
@@ -31,8 +36,18 @@ public class Main {
 //		System.out.println(player1 == player2);
 //		System.out.println(disc1 == disc2);
 
-		CompactDisc compactDisc = configApplicationContext.getBean(BlankDisc.class);
 
+		context.getEnvironment().getPropertySources()
+				.addFirst(
+						new MapPropertySource("custom", Map.of(
+								"magic", "abc",
+								"spring.profiles.active", "dev"
+						))
+				);
+		context.register(SoundSystemConfig.class);
+		context.refresh();
+		CompactDisc compactDisc = context.getBean(CompactDisc.class);
+		MagicBean magicBean = context.getBean(MagicBean.class);
 		compactDisc.play();
 
 

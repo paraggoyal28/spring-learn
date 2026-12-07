@@ -2,6 +2,7 @@ package in.coderarmy.soundsystem;
 
 import org.springframework.stereotype.Component;
 
+@Component
 public class WhiteAlbum implements CompactDisc {
 
 	private String title = "Abc Band";

@@ -6,13 +6,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringJUnitConfig(locations = "classpath:spring.xml")
+@SpringJUnitConfig(SoundSystemConfig.class)
 @ExtendWith(OutputCaptureExtension.class)
+@ActiveProfiles("prod")
 public class CDPlayerTest {
 
 	@Autowired
