@@ -2,6 +2,7 @@ package in.coderarmy;
 
 
 import in.coderarmy.soundsystem.BlankDisc;
+import in.coderarmy.soundsystem.CDPlayer;
 import in.coderarmy.soundsystem.CompactDisc;
 import in.coderarmy.soundsystem.Discography;
 import in.coderarmy.soundsystem.MagicBean;
@@ -21,11 +22,12 @@ import java.util.Map;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 //@SpringBootApplication
 //@SpringBootApplication
+@SpringBootApplication
 public class Main {
 
 	public static void main(String[] args) {
-		AnnotationConfigApplicationContext context =
-				new AnnotationConfigApplicationContext();
+		ClassPathXmlApplicationContext context =
+				new ClassPathXmlApplicationContext("classpath:spring.xml");
 //
 //		MediaPlayer player1 = (MediaPlayer) configApplicationContext.getBean("mediaPlayer");
 //		MediaPlayer player2 = (MediaPlayer) configApplicationContext.getBean("mediaPlayer2");
@@ -37,20 +39,24 @@ public class Main {
 //		System.out.println(disc1 == disc2);
 
 
-		context.getEnvironment().getPropertySources()
-				.addFirst(
-						new MapPropertySource("custom", Map.of(
-								"magic", "abc",
-								"spring.profiles.active", "dev"
-						))
-				);
-		context.register(SoundSystemConfig.class);
-		context.refresh();
-		CompactDisc compactDisc = context.getBean(CompactDisc.class);
-		MagicBean magicBean = context.getBean(MagicBean.class);
-		compactDisc.play();
+//		context.getEnvironment().getPropertySources()
+//				.addFirst(
+//						new MapPropertySource("custom", Map.of(
+//								"magic", "abc",
+//								"spring.profiles.active", "dev"
+//						))
+//				);
+	//	context.register(SoundSystemConfig.class);
+	//	context.refresh();
+		CompactDisc cd = context.getBean(CompactDisc.class);
+		CompactDisc cd2 = context.getBean(CompactDisc.class);
+		cd.play();
+		cd2.play();
+		System.out.println(cd == cd2);
 
 
+//		CompactDisc compactDisc = context.getBean(CompactDisc.class);
+//		compactDisc.play();
 
 	}
 }

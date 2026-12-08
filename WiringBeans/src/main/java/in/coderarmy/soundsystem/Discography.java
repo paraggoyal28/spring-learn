@@ -4,14 +4,13 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-//@Component
+@Component
 public class Discography implements MediaPlayer{
 
 	private String artist;
 	private List<CompactDisc> compactDiscs;
 
-	public Discography(String artist, List<CompactDisc> cds) {
-		this.artist  = artist;
+	public Discography(List<CompactDisc> cds) {
 		this.compactDiscs = cds;
 	}
 

@@ -64,6 +64,11 @@
 <!--            </list>-->
 <!--        </constructor-arg>-->
 <!--    </bean>-->
+    <bean
+        id="compactDisc"
+        class="in.coderarmy.soundsystem.SgtPeppers"
+        scope="prototype">
 
+    </bean>
 
 </beans>
