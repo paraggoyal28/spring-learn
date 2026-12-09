@@ -25,9 +25,12 @@ import java.util.Map;
 @SpringBootApplication
 public class Main {
 
+	@Autowired
+	BlankDisc blankDisc;
+
 	public static void main(String[] args) {
-		ClassPathXmlApplicationContext context =
-				new ClassPathXmlApplicationContext("classpath:spring.xml");
+//		ClassPathXmlApplicationContext context =
+//				new ClassPathXmlApplicationContext("classpath:spring.xml");
 //
 //		MediaPlayer player1 = (MediaPlayer) configApplicationContext.getBean("mediaPlayer");
 //		MediaPlayer player2 = (MediaPlayer) configApplicationContext.getBean("mediaPlayer2");
@@ -48,15 +51,15 @@ public class Main {
 //				);
 	//	context.register(SoundSystemConfig.class);
 	//	context.refresh();
-		CompactDisc cd = context.getBean(CompactDisc.class);
-		CompactDisc cd2 = context.getBean(CompactDisc.class);
-		cd.play();
-		cd2.play();
-		System.out.println(cd == cd2);
+
 
 
 //		CompactDisc compactDisc = context.getBean(CompactDisc.class);
 //		compactDisc.play();
+		try (var context = new AnnotationConfigApplicationContext(SoundSystemConfig.class)) {
+			CompactDisc blankDisc = context.getBean("blankDisc", CompactDisc.class);
+			blankDisc.play();
+		}
 
 	}
 }

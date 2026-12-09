@@ -3,9 +3,12 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:c="http://www.springframework.org/schema/c"
        xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+
        xmlns:util="http://www.springframework.org/schema/util"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
                 http://www.springframework.org/schema/beans/spring-beans.xsd
+                http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
                 http://www.springframework.org/schema/util
                 http://www.springframework.org/schema/util/spring-util.xsd">
 <!--     <import resource="cd-config.xml" />-->
@@ -64,10 +67,12 @@
 <!--            </list>-->
 <!--        </constructor-arg>-->
 <!--    </bean>-->
+    <context:property-placeholder location="classpath:application.properties"/>
     <bean
-        id="compactDisc"
-        class="in.coderarmy.soundsystem.SgtPeppers"
-        scope="prototype">
+        id="blankDisc"
+        class="in.coderarmy.soundsystem.BlankDisc"
+        c:_0="${disc.title}"
+        c:_1="${disc.artist}">
 
     </bean>
 
