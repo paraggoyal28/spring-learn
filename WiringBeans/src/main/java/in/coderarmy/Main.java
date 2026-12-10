@@ -56,7 +56,12 @@ public class Main {
 
 //		CompactDisc compactDisc = context.getBean(CompactDisc.class);
 //		compactDisc.play();
-		try (var context = new AnnotationConfigApplicationContext(SoundSystemConfig.class)) {
+		System.setProperty("disc.title", "Dooriyan");
+		System.setProperty("disc.artist", "Atif");
+		System.setProperty("disc.electronics", "Pen,Pencil,Printer,Cable,Drawer,Phone");
+
+		try (var context = new ClassPathXmlApplicationContext("classpath:spring.xml")) {
+
 			CompactDisc blankDisc = context.getBean("blankDisc", CompactDisc.class);
 			blankDisc.play();
 		}

@@ -71,8 +71,15 @@
     <bean
         id="blankDisc"
         class="in.coderarmy.soundsystem.BlankDisc"
-        c:_0="${disc.title}"
-        c:_1="${disc.artist}">
+        c:_0="#{systemProperties['disc.title']}"
+        c:_1="#{systemProperties['disc.artist']}"
+        c:_2="#{(systemProperties['disc.artist'] matches '[a-z0-9]+') ? 'Old Artist' :'New Artist'}"
+        c:_3="#{T(java.util.Arrays).asList(systemProperties['disc.electronics'].split(','))}"
+        c:_4="#{T(java.util.Arrays).asList(systemProperties['disc.electronics'].split(',').?[startsWith('P')])}"
+        c:_5="#{systemProperties['disc.electronics'].split(',').^[startsWith('P')]}"
+        c:_6="#{systemProperties['disc.electronics'].split(',').$[startsWith('P')]}"
+        c:_7="#{T(java.util.Arrays).asList(systemProperties['disc.electronics'].split(',').![toUpperCase()])}"
+        c:_8="#{2*T(java.lang.Math).PI*4}">
 
     </bean>
 
