@@ -62,6 +62,7 @@
       <sourceFolder url="file://$MODULE_DIR$/java-learn/src/example/overloading" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/microservice-architecture/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/microservice-architecture/src/test/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/spring-security/01-spring-boot-spring-mvc-security-default" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
