@@ -63,6 +63,11 @@
       <sourceFolder url="file://$MODULE_DIR$/microservice-architecture/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/microservice-architecture/src/test/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/spring-security/01-spring-boot-spring-mvc-security-default" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/spring-security/02-spring-boot-spring-mvc-security-bcrypt" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/spring-security/03-spring-security-new-table-config" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/spring-security/04-spring-security-custom-tables-jpa-hibernate" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/spring-security/bonus-code-spring-boot-spring-mvc-security-landing-page" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/spring-security/bonus-code-spring-boot-spring-mvc-security-user-registration" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
@@ -127,5 +132,6 @@
     <orderEntry type="library" name="Maven: jakarta.persistence:jakarta.persistence-api:3.2.0" level="project" />
     <orderEntry type="library" name="Maven: org.springframework.data:spring-data-jpa:4.1.1" level="project" />
     <orderEntry type="library" name="Maven: org.springframework.data:spring-data-commons:4.1.1" level="project" />
+    <orderEntry type="library" name="Maven: org.springframework.security:spring-security-crypto:7.1.2" level="project" />
   </component>
 </module>
