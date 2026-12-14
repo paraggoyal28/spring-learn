@@ -38,13 +38,14 @@
 
                                     <!-- Check for login error -->
 
-                                    <div th:if="${param.registrationError}">
+                                    <div th:if="${registrationError}">
 
                                         <div class="alert alert-danger col-xs-offset-1 col-xs-10">
-                                            <span th:text="${param.registrationError}"></span>
+                                            <span th:text="${registrationError}"></span>
                                         </div>
 
                                     </div>
+
 
                                 </div>
                             </div>
