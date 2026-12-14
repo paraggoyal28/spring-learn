@@ -37,3 +37,48 @@ unlike in setter/field injection where the object can be created first and then 
 So we cannot create a object without all its dependencies resolved.
 2. **Circular Dependency Surface Earlier**: In constructor injection, circular dependency exception is thrown at the start of the application.
 Unlike setter/field injection, which can sometimes defer wiring (via proxies)
+
+GIT
+
+Resolving conflicts
+git add .
+git rebase --continue
+
+
+role authorization in spring security
+users             authorities
+username          username
+password          authority
+enabled
+
+authentication
+
+plain {noop}test123 for plain password
+
+
+@Bean
+public UserDetailsManager userDetailManager(DataSource datasource) {
+return new JdbcUserDetailsManager(dataSource);
+}
+
+using bcrypt for encrypted password
+
+changed the password length to 58
+{bcrypt}<hash>
+
+we can define our own custom table and own custom columns
+how to query our own custom tables
+Provide query to find user by user name
+Provide query to find authorities/roles by user name
+
+telling spring security how to access our custom tables
+
+
+spring.datasource.url=jdbc:mysql://localhost:3306/mydb
+spring.datasource.username=root
+spring.datasource.password-root
+
+# Turn off the banner
+spring.main.banner-mode=off
+# Logging level off
+logging.level.root=warn
