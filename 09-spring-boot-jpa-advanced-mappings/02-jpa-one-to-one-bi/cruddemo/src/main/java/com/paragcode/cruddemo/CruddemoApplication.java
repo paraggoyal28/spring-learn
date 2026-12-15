@@ -18,12 +18,36 @@ public class CruddemoApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner(AppDAO appDAO) {
 		return runner -> {
-	//		createInstructor(appDAO);
+	      // createInstructor(appDAO);
 
-	//		findInstructor(appDAO);
+	     //	 findInstructor(appDAO);
 
-			deleteInstructor(appDAO);		
+		//	deleteInstructor(appDAO);
+
+		//	findInstructorDetail(appDAO);
+			deleteInstructorDetail(appDAO);
 		};
+	}
+
+	private void deleteInstructorDetail(AppDAO appDAO) {
+		int theId = 3;
+		System.out.println("Deleting instructor detail is: " + theId);
+		appDAO.deleteInstructorById(theId);
+		System.out.println("Done!");
+	}
+
+	private void findInstructorDetail(AppDAO appDAO) {
+		// get the instructor detail
+		int theId = 2;
+		InstructorDetail tempInstructorDetail = appDAO.findInstructorDetailById(theId);
+
+		// print the instructor detail
+		System.out.println("Instructor detail: " + tempInstructorDetail);
+
+		// print the associated instructor
+		System.out.println("associated instructor detail: " + tempInstructorDetail.getInstructor());
+
+		System.out.println("Done!");
 	}
 
 	private void deleteInstructor(AppDAO appDAO) {

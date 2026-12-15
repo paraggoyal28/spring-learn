@@ -1,0 +1,204 @@
+package com.paragcode.cruddemo;
+
+import com.paragcode.cruddemo.dao.AppDAO;
+import com.paragcode.cruddemo.entity.Course;
+import com.paragcode.cruddemo.entity.Instructor;
+import com.paragcode.cruddemo.entity.InstructorDetail;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@SpringBootApplication
+public class CruddemoApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(CruddemoApplication.class, args);
+	}
+
+	@Bean
+	public CommandLineRunner commandLineRunner(AppDAO appDAO) {
+		return runner -> {
+	      // createInstructor(appDAO);
+
+	     //	 findInstructor(appDAO);
+
+		//	deleteInstructor(appDAO);
+
+		//	findInstructorDetail(appDAO);
+		//	deleteInstructorDetail(appDAO);
+		//	createInstructorWithCourses(appDAO);
+
+			//findInstructorWithCourses(appDAO);
+			//findCoursesForInstructor(appDAO);
+		//	findInstructorWithCoursesJoinFetch(appDAO);
+
+			//updateInstructor(appDAO);
+			updateCourse(appDAO);
+			
+		};
+	}
+
+	private void updateCourse(AppDAO appDAO) {
+		int theId = 10;
+
+		// find the course
+		System.out.println("Finding course id: " + theId);
+		Course tempCourse = appDAO.findCourseById(theId);
+
+		// update the course
+		System.out.println("Update the course: " + theId);
+		tempCourse.setTitle("Work out of your comfort zone");
+		appDAO.update(tempCourse);
+		System.out.println("Done!");
+	}
+
+	private void updateInstructor(AppDAO appDAO) {
+		int theId = 2;
+		// find the instructor
+		System.out.println("Finding instructor by id: " + theId);
+		Instructor tempInstructor = appDAO.findInstructorById(theId);
+		// update the data for the instructor
+		System.out.println("Updating instructor id: " + theId);
+		tempInstructor.setLastName("TESTER");
+		appDAO.update(tempInstructor);
+		System.out.println("Done");
+	}
+
+	private void findInstructorWithCoursesJoinFetch(AppDAO appDAO) {
+		int theId = 2;
+
+		// find the instructor
+
+		System.out.println("Finding instructor id: " + theId);
+		Instructor instructor = appDAO.findInstructorByIdJoinFetch(theId);
+		System.out.println("tempInstructor: " + instructor);
+		System.out.println("Associated courses: " + instructor.getCourses());
+		System.out.println("Done!");
+	}
+
+	private void findInstructorWithCourses(AppDAO appDAO) {
+		appDAO.findInstructorWithCourses();
+	}
+
+	private void findCoursesForInstructor(AppDAO appDAO) {
+		int theId = 2;
+
+		System.out.println("Finding instructor id: " + theId);
+		Instructor tempInstructor = appDAO.findInstructorById(theId);
+		System.out.println("tempInstructor: " + tempInstructor);
+
+		// find courses for instructor
+		System.out.println("Finding courses by instructor id: " + theId);
+		List<Course> courses = appDAO.findCoursesByInstructorId(theId);
+		tempInstructor.setCourses(courses);
+		System.out.println("The associated course is: " + tempInstructor.getCourses());
+		System.out.println("Done!");
+	}
+
+
+
+	private void createInstructorWithCourses(AppDAO appDAO) {
+		// create the instructor
+		Instructor tempInstructor =
+				new Instructor("Susan", "Public", "susan.public@luv2code.com");
+
+		// create the instructor detail
+		InstructorDetail tempInstructorDetail =
+				new InstructorDetail("http://www.youtube.com",
+				"Video Games");
+
+		// associate these objects together
+		tempInstructor.setInstructorDetail(tempInstructorDetail);
+
+		// create some courses
+		Course tempCourse1 = new Course("Air Guitar - The Ultimate Guide");
+		Course tempCourse2 = new Course("The Pinball masterclass");
+
+		// add course to the instructor
+		tempInstructor.add(tempCourse1);
+		tempInstructor.add(tempCourse2);
+
+		// Save the instructor
+		//
+		// NOTE: this will also save the courses
+		// Because of CASCADETYPE.PERSIST
+		//
+		System.out.println("Saving instructor. " + tempInstructor);
+		System.out.println("The courses: " + tempInstructor.getCourses());
+		appDAO.save(tempInstructor);
+
+		System.out.println("Done!");
+	}
+
+	private void deleteInstructorDetail(AppDAO appDAO) {
+		int theId = 3;
+		System.out.println("Deleting instructor detail is: " + theId);
+		appDAO.deleteInstructorById(theId);
+		System.out.println("Done!");
+	}
+
+	private void findInstructorDetail(AppDAO appDAO) {
+		// get the instructor detail
+		int theId = 2;
+		InstructorDetail tempInstructorDetail = appDAO.findInstructorDetailById(theId);
+
+		// print the instructor detail
+		System.out.println("Instructor detail: " + tempInstructorDetail);
+
+		// print the associated instructor
+		System.out.println("associated instructor detail: " + tempInstructorDetail.getInstructor());
+
+		System.out.println("Done!");
+	}
+
+	private void deleteInstructor(AppDAO appDAO) {
+		int theId = 1;
+		System.out.println("Deleting instance Id: " + theId);
+		appDAO.deleteInstructorById(theId);
+		System.out.println("Done!!");
+	}
+
+	private void findInstructor(AppDAO appDAO) {
+		int theId = 2;
+		System.out.println("Finding instructor with id: "+ theId);
+		Instructor tempInstructor = appDAO.findInstructorById(theId);
+		System.out.println("tempInstructor: " + tempInstructor);
+		System.out.println("the associated instructor details: " + tempInstructor.getInstructorDetail());
+	}
+
+	private void createInstructor(AppDAO appDAO) {
+		// create the instructor
+		/*
+		Instructor tempInstructor = new Instructor("Chad", "Darby", "darby@luv2code.com");
+
+		// create the instructor detail
+		InstructorDetail tempInstructorDetail = new InstructorDetail("http://www.luv2code.com/youtube",
+				"Luv 2 code!!!");
+
+		 */
+
+		Instructor tempInstructor2 = new Instructor("Madhu", "Patel", "madhu.patel@luv2code.com");
+
+		// create the instructor detail
+		InstructorDetail tempInstructorDetail2 = new InstructorDetail("http://www.luv2code.com/you-tube",
+				"Guitar!!!");
+
+
+		// associate these objects together
+		tempInstructor2.setInstructorDetail(tempInstructorDetail2);
+
+		// save the instructor
+		//
+		// NOTE: this will also save the details object
+		// because of cascadeType.ALL
+		//
+		System.out.println("Saving instructor: " + tempInstructorDetail2);
+		appDAO.save(tempInstructor2);
+
+		System.out.println("Done!");
+	}
+}
