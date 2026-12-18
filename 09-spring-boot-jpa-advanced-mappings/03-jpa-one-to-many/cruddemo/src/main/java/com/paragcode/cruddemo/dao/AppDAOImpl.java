@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.management.StandardEmitterMBean;
 import java.util.List;
 
 @Repository
@@ -38,14 +39,19 @@ public class AppDAOImpl implements AppDAO {
 	@Transactional
 	public void deleteInstructorById(int theId) {
 		// retrieve the instructor
-		InstructorDetail tempInstructorDetail = entityManager.find(InstructorDetail.class, theId);
+		Instructor instructor = entityManager.find(Instructor.class, theId);
 
-		// remove the associated object reference
-		// break bidirectional link
-		tempInstructorDetail.getInstructor().setInstructorDetail(null);
+		// Get the courses
+		List<Course> courses = instructor.getCourses();
 
-		// delete the instructor
-		entityManager.remove(tempInstructorDetail);
+		// break association of all courses for the instructor
+		// if not remove instructor from courses then constraint violation
+		for (Course tempCourse: courses) {
+			tempCourse.setInstructor(null);
+		}
+
+		// delete the instructor, not the courses due to not CASCADETYPE.Remove
+		entityManager.remove(instructor);
 	}
 
 	@Transactional
@@ -89,6 +95,16 @@ public class AppDAOImpl implements AppDAO {
 	@Override
 	public Course findCourseById(int theId) {
 		return entityManager.find(Course.class, theId);
+	}
+
+	@Override
+	@Transactional
+	public void deleteCourseById(int theId) {
+		// retrieve the course
+		Course tempCourse = entityManager.find(Course.class, theId);
+
+		// delete the course
+		entityManager.remove(tempCourse);
 	}
 
 	@Override

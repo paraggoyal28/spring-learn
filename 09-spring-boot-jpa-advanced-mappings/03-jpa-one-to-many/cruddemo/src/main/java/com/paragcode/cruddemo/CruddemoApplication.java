@@ -22,24 +22,35 @@ public class CruddemoApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner(AppDAO appDAO) {
 		return runner -> {
-	      // createInstructor(appDAO);
+	       //createInstructor(appDAO);
 
-	     //	 findInstructor(appDAO);
+	       //findInstructor(appDAO);
 
-		//	deleteInstructor(appDAO);
+		    // deleteInstructor(appDAO);
 
-		//	findInstructorDetail(appDAO);
-		//	deleteInstructorDetail(appDAO);
-		//	createInstructorWithCourses(appDAO);
+		    //findInstructorDetail(appDAO);
+		    //deleteInstructorDetail(appDAO);
+		    //createInstructorWithCourses(appDAO);
 
-			//findInstructorWithCourses(appDAO);
-			//findCoursesForInstructor(appDAO);
-		//	findInstructorWithCoursesJoinFetch(appDAO);
+			// findInstructorWithCourses(appDAO);
+			// findCoursesForInstructor(appDAO);
+		    // findInstructorWithCoursesJoinFetch(appDAO);
 
-			//updateInstructor(appDAO);
-			updateCourse(appDAO);
-			
+			// updateInstructor(appDAO);
+			// updateCourse(appDAO);
+
+			deleteCourse(appDAO);
 		};
+	}
+
+	private void deleteCourse(AppDAO appDAO) {
+		int theId = 10;
+
+		System.out.println("Deleting course id: " + theId);
+
+		appDAO.deleteCourseById(theId);
+
+		System.out.println("Done!");
 	}
 
 	private void updateCourse(AppDAO appDAO) {
@@ -156,9 +167,12 @@ public class CruddemoApplication {
 	}
 
 	private void deleteInstructor(AppDAO appDAO) {
-		int theId = 1;
+		int theId = 2;
+
 		System.out.println("Deleting instance Id: " + theId);
+
 		appDAO.deleteInstructorById(theId);
+
 		System.out.println("Done!!");
 	}
 
