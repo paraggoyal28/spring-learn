@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 @Configuration
 @EnableAspectJAutoProxy
@@ -13,15 +14,12 @@ public class ConcertApp {
 
 
 	public static void main(String[] args) {
-    	try (AnnotationConfigApplicationContext context =
-					new AnnotationConfigApplicationContext(ConcertApp.class)) {
+    	try (ClassPathXmlApplicationContext context =
+					new ClassPathXmlApplicationContext("classpath:spring.xml")) {
 			Performance performance = context.getBean(Performance.class);
 			performance.perform();
-
-			Encoreable encoreable = (Encoreable) performance;
-			encoreable.performEncore();
-		} catch (Exception e) {
-
+ 		} catch (Exception e) {
+		//	e.printStackTrace();
 		}
 	}
 }

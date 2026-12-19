@@ -11,10 +11,10 @@ import java.util.Map;
 public class TrackCounter {
 	private Map<Integer, Integer> trackCounts = new HashMap<>();
 
-	@Pointcut("execution(** concert.CompactDisc.playTrack(int)) && args(trackNumber)" )
-	public void trackPlayed(int trackNumber) {}
+//	@Pointcut("execution(** concert.CompactDisc.playTrack(int)) && args(trackNumber)" )
+//	public void trackPlayed(int trackNumber) {}
 
-	@Before("trackPlayed(trackNumber)")
+//	@Before("trackPlayed(trackNumber)")
 	public void countTrack(int trackNumber) {
 		int currentCount = getPlayCount(trackNumber);
 		trackCounts.put(trackNumber, currentCount + 1);

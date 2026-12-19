@@ -37,16 +37,16 @@ public class Audience {
 //		System.out.println("Return the money");
 //	}
 
-	@Around("performance()")
-	public void watchPerformance(ProceedingJoinPoint jp) {
-		try {
-			System.out.println("Silencing cell phones");
-			System.out.println("Taking seats");
-			jp.proceed();
-			System.out.println("CLAP CLAP CLAP!!");
-		} catch (Throwable e) {
-			System.out.println("Demanding a refund");
-		}
-	}
+//	@Around("performance()")
+//	public void watchPerformance(ProceedingJoinPoint jp) {
+//		try {
+//			System.out.println("Silencing cell phones");
+//			System.out.println("Taking seats");
+//			jp.proceed();
+//			System.out.println("CLAP CLAP CLAP!!");
+//		} catch (Throwable e) {
+//			System.out.println("Demanding a refund");
+//		}
+//	}
 }
 
