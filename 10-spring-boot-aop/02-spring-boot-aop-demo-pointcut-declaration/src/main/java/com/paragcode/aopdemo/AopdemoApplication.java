@@ -29,8 +29,24 @@ public class AopdemoApplication {
 		//  	demoTheAfterAdvice(theAccountDAO);
 		//	 demoTheAroundAdvice(theTrafficFortuneService);
 		
-			demoTheAroundAdviceHandleException(theTrafficFortuneService);
+		//	demoTheAroundAdviceHandleException(theTrafficFortuneService);
+			demoTheAroundAdviceRethrowException(theTrafficFortuneService);
 		};
+	}
+
+	private void demoTheAroundAdviceRethrowException(TrafficFortuneService theTrafficFortuneService) {
+		System.out.println("\n Main program: demoTheAroundAdviceRethrowException");
+
+		System.out.println("Calling demoTheAroundAdviceRethrowException()");
+
+		System.out.println("Calling getFortune()");
+
+		boolean tripWire = true;
+		String data = theTrafficFortuneService.getFortune(tripWire);
+
+		System.out.println("\n My fortune is: " + data);
+
+		System.out.println("Finished");
 	}
 
 	private void demoTheAroundAdviceHandleException(TrafficFortuneService theTrafficFortuneService) {
